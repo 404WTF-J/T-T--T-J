@@ -16,7 +16,7 @@ export async function uploadImageToGitHub(fileOrBase64, targetPath, bgkey) {
   // 【改造-新增】bgkey参数，用于区分上传到不同目录
   console.log("【上传-0】开始,bgkey:", bgkey);
   const folder = bgkey == "0" ? "TodoBanner" : "Togetherdo";
-  const url = `/github-api/repos/${OWNER}/${REPO}/contents/${folder}/${targetPath}`;
+  const url = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${folder}/${targetPath}`;
   console.log("【上传-1】开始,url:", url);
 
   if (!GITHUB_TOKEN || !OWNER || !REPO) {

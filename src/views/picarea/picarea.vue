@@ -8,7 +8,7 @@
   >
     <div class="pichenxin" id="pichenxin" @click="router.push('/mainContent')">
       <span
-        v-for="(char, index) in '我要离开'"
+        v-for="(char, index) in '下次再阅'"
         :key="index"
         class="skewed-char"
       >

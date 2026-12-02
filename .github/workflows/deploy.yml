@@ -23,18 +23,13 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Inject Token into source before build
-        run: |
-          # 用 sed 把占位符替换成 Secret。注意使用 | 作为分隔符，避免 Token 中可能存在的 / 导致冲突
-          # 这里假设你的占位符是 _github_token_TT_TJ，且出现在 src 或 .env 中的文件里
-          grep -rl '_github_token_TT_TJ' ./src ./.env* 2>/dev/null | while read file; do
-            sed -i "s|_github_token_TT_TJ|${{ secrets.GITHUB_API_TOKEN }}|g" .env
-          done
-        # 如果你的占位符在特定文件里，可以把上面的 grep 命令换成直接指定文件路径，例如：
-        # sed -i "s|_github_token_TT_TJ|${{ secrets.GITHUB_API_TOKEN }}|g" src/api/github.js
-
       - name: Build
         run: npm run build
+        env:
+          VUE_APP_GITHUB_TOKEN: ${{ secrets.TT_TJ_API }}
+          VUE_APP_GITHUB_OWNER: 404WTF-J
+          VUE_APP_GITHUB_REPO: TestLink
+          VUE_APP_GITHUB_BRANCH: main
 
       - name: Deploy to gh-pages
         uses: JamesIves/github-pages-deploy-action@v4
